@@ -1,0 +1,31 @@
+
+---
+
+### 文件2：`config.yaml`
+
+```yaml
+# PDF全能处理大师 - 配置文件
+
+ocr:
+  # OCR语言包
+  language: "chi_sim+eng"  # 中文简体+英文
+  # 图片DPI
+  dpi: 300
+
+table:
+  # 表格提取策略
+  strategy: "lattice"  # lattice(基于线条) / stream(基于空白)
+  # 是否合并多页表格
+  merge_across_pages: true
+
+output:
+  dir: "./output/"
+  # 输出文件名格式
+  naming:
+    text: "extracted_text_{timestamp}.txt"
+    tables: "extracted_tables_{timestamp}.xlsx"
+    merged: "merged_{timestamp}.pdf"
+    split: "page_{page_num}_{timestamp}.pdf"
+    watermarked: "watermarked_{timestamp}.pdf"
+    encrypted: "encrypted_{timestamp}.pdf"
+    filled: "filled_form_{timestamp}.pdf"
